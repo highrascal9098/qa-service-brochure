@@ -1,0 +1,13 @@
+{
+  "name": "qa-service-brochure",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Print-ready service brochure for Unnamed, a two-person QA automation contract team.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}

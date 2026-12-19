@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build brochure
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Build PDF and previews
+        run: npm run build
+
+      - name: Verify A4, two-page PDF
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils
+          pdfinfo brochure.pdf
+          test "$(pdfinfo brochure.pdf | awk '/^Pages:/ {print $2}')" = "2"
+          test -s brochure.pdf
+          test -s preview-1.png
+          test -s preview-2.png
+
+      - name: Upload brochure artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: brochure
+          path: |
+            brochure.pdf
+            preview-1.png
+            preview-2.png

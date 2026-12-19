@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unnamed — QA contract team — Service brochure</title>
+<meta name="description" content="Service brochure for Unnamed, a two-person QA automation contract team: Playwright + TypeScript framework architecture, E2E and API coverage, CI/CD, audit and rescue.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0b0d;
+    --bg-2: #0e1013;
+    --panel: #111418;
+    --panel-2: #15181d;
+    --text: #ece9e2;
+    --muted: #a09e97;
+    --faint: #6f7076;
+    --line: #24262b;
+    --line-soft: #1a1c20;
+    --accent: #ff5a2a;
+    --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+    --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+    --mono: "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: #050506;
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 10pt;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, p, ul, ol, figure { margin: 0; }
+  ul, ol { padding: 0; list-style: none; }
+  a { color: inherit; text-decoration: none; }
+  em { font-style: italic; }
+
+  /* ---------- page frame ---------- */
+  .page {
+    position: relative;
+    width: 210mm;
+    height: 297mm;
+    padding: 15mm 16mm 12mm;
+    background:
+      radial-gradient(120% 80% at 100% 0%, rgba(255, 90, 42, 0.055), transparent 55%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .page + .page { margin-top: 10mm; }
+  .page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(236, 233, 226, 0.028) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(236, 233, 226, 0.028) 1px, transparent 1px);
+    background-size: 42mm 42mm;
+    pointer-events: none;
+  }
+  .page > * { position: relative; z-index: 1; }
+
+  /* ---------- masthead ---------- */
+  .masthead {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10mm;
+    padding-bottom: 5.5mm;
+    border-bottom: 1px solid var(--line);
+  }
+  .brand { display: flex; align-items: center; gap: 3.2mm; }
+  .brand-mark {
+    font-family: var(--mono);
+    font-size: 12.5pt;
+    font-weight: 500;
+    letter-spacing: -0.06em;
+    color: var(--text);
+    line-height: 1;
+  }
+  .brand-mark b { color: var(--accent); font-weight: 500; }
+  .brand-name { font-size: 12.5pt; font-weight: 600; letter-spacing: -0.015em; line-height: 1.05; }
+  .brand-sub {
+    display: block;
+    margin-top: 1mm;
+    font-family: var(--mono);
+    font-size: 6.2pt;
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+  .mast-meta {
+    text-align: right;
+    font-family: var(--mono);
+    font-size: 6.2pt;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--faint);
+    line-height: 1.75;
+  }
+  .mast-meta strong { color: var(--accent); font-weight: 500; }
+
+  /* ---------- hero ---------- */
+  .hero { padding-top: 13mm; }
+  .kicker {
+    display: flex;
+    align-items: center;
+    gap: 3mm;
+    font-family: var(--mono);
+    font-size: 6.6pt;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .kicker::after {
+    content: "";
+    height: 1px;
+    width: 18mm;
+    background: var(--accent);
+    opacity: 0.55;
+  }
+  h1 {
+    margin-top: 5mm;
+    font-family: var(--serif);
+    font-size: 41pt;
+    font-weight: 400;
+    line-height: 1.01;
+    letter-spacing: -0.018em;
+  }
+  h1 em { color: var(--text); }
+  h1 .dot { color: var(--accent); font-style: normal; }
+  .lede {
+    margin-top: 7mm;
+    max-width: 148mm;
+    font-size: 10.4pt;
+    font-weight: 300;
+    line-height: 1.58;
+    color: var(--muted);
+  }
+  .lede strong { color: var(--text); font-weight: 400; }
+
+  .hero-meta {
+    display: grid;
+    grid-template-columns: 1.35fr 0.9fr 1.05fr;
+    gap: 6mm;
+    margin-top: 9mm;
+    padding: 4.6mm 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-meta dt {
+    font-family: var(--mono);
+    font-size: 5.9pt;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+  .hero-meta dd { margin: 1.4mm 0 0; font-size: 8.2pt; color: var(--text); }
+
+  /* ---------- section heads ---------- */
+  .section { margin-top: 11mm; }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8mm;
+    padding-bottom: 3mm;
+    border-bottom: 1px solid var(--line);
+  }
+  .section-label {
+    font-family: var(--mono);
+    font-size: 6.2pt;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .section-label span { color: var(--faint); margin-right: 2.2mm; }
+  .section-head h2 {
+    font-family: var(--serif);
+    font-size: 17.5pt;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    text-align: right;
+  }
+  .section-head h2 em { color: var(--muted); }
+
+  /* ---------- services ---------- */
+  .services {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-left: 1px solid var(--line-soft);
+    border-right: 1px solid var(--line-soft);
+  }
+  .service {
+    position: relative;
+    padding: 4.6mm 5mm 4.8mm;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .service:nth-child(odd) { border-right: 1px solid var(--line-soft); }
+  .service-top { display: flex; align-items: baseline; gap: 3mm; }
+  .service-num {
+    font-family: var(--mono);
+    font-size: 6.4pt;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+  }
+  .service h3 { font-size: 9.8pt; font-weight: 500; letter-spacing: -0.005em; }
+  .service p {
+    margin-top: 1.8mm;
+    font-size: 8.2pt;
+    font-weight: 300;
+    line-height: 1.48;
+    color: var(--muted);
+  }
+  .service-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.6mm;
+    margin-top: 2.8mm;
+  }
+  .service-tags li {
+    padding: 0.9mm 2mm;
+    border: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 5.6pt;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+
+  /* ---------- footer ---------- */
+  .page-foot {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6mm;
+    padding-top: 4mm;
+    border-top: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 5.9pt;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+  .page-foot .accent { color: var(--accent); }
+
+  /* ================= page 2 ================= */
+  .page-2 .masthead { padding-bottom: 3.8mm; }
+  .page-2 .section { margin-top: 5.6mm; }
+  .page-2 .section:first-of-type { margin-top: 6mm; }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-left: 1px solid var(--line-soft);
+    border-right: 1px solid var(--line-soft);
+  }
+  .step { padding: 3.3mm 3.6mm 3.5mm; border-right: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); }
+  .step:last-child { border-right: 0; }
+  .step-num {
+    font-family: var(--mono);
+    font-size: 6.2pt;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+  }
+  .step h3 { margin-top: 1.6mm; font-size: 9.4pt; font-weight: 500; }
+  .step p { margin-top: 1.2mm; font-size: 7.3pt; font-weight: 300; line-height: 1.4; color: var(--muted); }
+  .step-out {
+    display: block;
+    margin-top: 1.8mm;
+    padding-top: 1.5mm;
+    border-top: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 5.5pt;
+    line-height: 1.4;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+
+  .band {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 5mm;
+    margin-top: 5.6mm;
+  }
+  .panel {
+    padding: 3.6mm 4.4mm;
+    background: linear-gradient(180deg, var(--panel), var(--bg-2));
+    border: 1px solid var(--line);
+  }
+  .panel-label {
+    font-family: var(--mono);
+    font-size: 5.9pt;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+  .keep-list { margin-top: 2mm; display: grid; gap: 1.1mm; }
+  .keep-list li {
+    position: relative;
+    padding-left: 4.4mm;
+    font-size: 7.8pt;
+    color: var(--text);
+  }
+  .keep-list li::before {
+    content: "+";
+    position: absolute;
+    left: 0;
+    top: -0.2mm;
+    font-family: var(--mono);
+    color: var(--accent);
+  }
+  .panel-note { margin-top: 1.8mm; font-size: 7.4pt; font-weight: 300; line-height: 1.42; color: var(--muted); }
+  .panel-note strong { color: var(--text); font-weight: 500; }
+
+  /* proof */
+  .repos { display: grid; grid-template-columns: 1fr 1fr; border-left: 1px solid var(--line-soft); border-right: 1px solid var(--line-soft); }
+  .repo { padding: 2.6mm 4mm; border-bottom: 1px solid var(--line-soft); }
+  .repo:nth-child(odd) { border-right: 1px solid var(--line-soft); }
+  .repo-name {
+    font-family: var(--mono);
+    font-size: 5.7pt;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    overflow-wrap: anywhere;
+  }
+  .repo h3 { margin-top: 1mm; font-size: 8.4pt; font-weight: 500; }
+  .repo p { margin-top: 0.8mm; font-size: 7.1pt; font-weight: 300; line-height: 1.36; color: var(--muted); }
+
+  /* team */
+  .team { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--line); }
+  .person { padding: 3mm 4.4mm; }
+  .person + .person { border-left: 1px solid var(--line); }
+  .person-head { display: flex; align-items: baseline; justify-content: space-between; gap: 4mm; }
+  .person h3 { font-family: var(--serif); font-size: 13.5pt; font-weight: 400; }
+  .person-role {
+    font-family: var(--mono);
+    font-size: 5.7pt;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .person p { margin-top: 1.3mm; font-size: 7.3pt; font-weight: 300; line-height: 1.38; color: var(--muted); }
+
+  /* CTA */
+  .cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7mm;
+    margin-top: 5.6mm;
+    padding: 4mm 4.8mm;
+    border: 1px solid var(--line);
+    border-left: 2px solid var(--accent);
+    background: linear-gradient(90deg, rgba(255, 90, 42, 0.06), transparent 60%), var(--panel);
+  }
+  .cta h2 { font-family: var(--serif); font-size: 14.5pt; font-weight: 400; line-height: 1.1; }
+  .cta h2 em { color: var(--muted); }
+  .cta p { margin-top: 1.1mm; font-size: 7.4pt; font-weight: 300; color: var(--muted); }
+  .cta-right { text-align: right; flex: 0 0 auto; }
+  .cta-email {
+    display: inline-block;
+    font-size: 8.8pt;
+    font-weight: 500;
+    color: var(--text);
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 0.6mm;
+  }
+  .cta-meta {
+    margin-top: 2mm;
+    font-family: var(--mono);
+    font-size: 5.8pt;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+
+  /* ---------- screen preview ---------- */
+  @media screen {
+    body { padding: 12mm 0; }
+    .page { margin: 0 auto; box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65); }
+  }
+
+  @page { size: A4; margin: 0; }
+  @media print {
+    html, body { background: #0a0b0d; }
+    body { padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .page { margin: 0; box-shadow: none; break-after: page; page-break-after: always; }
+    .page + .page { margin-top: 0; }
+    .page:last-child { break-after: auto; page-break-after: auto; }
+    a { color: inherit; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================ PAGE 1 ============================ -->
+<section class="page">
+  <header class="masthead">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">&lt;<b>/</b>&gt;</span>
+      <div>
+        <div class="brand-name">Unnamed</div>
+        <span class="brand-sub">QA contract team</span>
+      </div>
+    </div>
+    <div class="mast-meta">
+      Playwright + TypeScript<br>
+      <strong>Booking Jan 2027</strong>
+    </div>
+  </header>
+
+  <div class="hero">
+    <p class="kicker">Service brochure — 2027</p>
+    <h1>Test automation<br>built to be <em>maintained</em><span class="dot">.</span></h1>
+    <p class="lede">
+      Most suites start fast and rot quietly. We build <strong>Playwright + TypeScript</strong>
+      frameworks that stay readable, fast, and useful after launch — with deterministic
+      data, explicit waits, and failures a human can read. Two people, direct line,
+      no account layer.
+    </p>
+
+    <dl class="hero-meta">
+      <div>
+        <dt>Team</dt>
+        <dd>Two people, both on the call</dd>
+      </div>
+      <div>
+        <dt>Based</dt>
+        <dd>India · remote worldwide</dd>
+      </div>
+      <div>
+        <dt>Contact</dt>
+        <dd>hello@example.com</dd>
+      </div>
+    </dl>
+  </div>
+
+  <section class="section">
+    <div class="section-head">
+      <p class="section-label"><span>01</span> What we take on</p>
+      <h2>Focused engagements. <em>Clear deliverables.</em></h2>
+    </div>
+
+    <div class="services">
+      <article class="service">
+        <div class="service-top"><span class="service-num">01</span><h3>Framework architecture</h3></div>
+        <p>A Playwright + TypeScript foundation built around your product: fixtures, page objects, config, reporters, linting, and conventions that make the next test easy to add.</p>
+        <ul class="service-tags"><li>Playwright</li><li>TypeScript</li><li>Fixtures</li><li>POM</li></ul>
+      </article>
+
+      <article class="service">
+        <div class="service-top"><span class="service-num">02</span><h3>End-to-end coverage</h3></div>
+        <p>Critical journeys covered end to end across browsers, with deterministic data setup and failures that point at the product, not the test.</p>
+        <ul class="service-tags"><li>E2E</li><li>Cross-browser</li><li>Auth</li><li>Payments</li></ul>
+      </article>
+
+      <article class="service">
+        <div class="service-top"><span class="service-num">03</span><h3>API &amp; contract testing</h3></div>
+        <p>Fast feedback below the UI: request validation, schema checks, seeded state, and a clear line between API and browser coverage.</p>
+        <ul class="service-tags"><li>REST</li><li>Schema checks</li><li>Fixtures</li></ul>
+      </article>
+
+      <article class="service">
+        <div class="service-top"><span class="service-num">04</span><h3>CI/CD integration</h3></div>
+        <p>Tests that run where the team works: GitHub Actions, GitLab, Azure DevOps, or Jenkins. Sharding, artifacts, retries with intent, and gates that mean something.</p>
+        <ul class="service-tags"><li>CI</li><li>Sharding</li><li>Reporting</li></ul>
+      </article>
+
+      <article class="service">
+        <div class="service-top"><span class="service-num">05</span><h3>Audit &amp; rescue</h3></div>
+        <p>A stalled or flaky suite audited end to end. You get a prioritized report, a keep / fix / delete call on every test, and a plan to get back to green.</p>
+        <ul class="service-tags"><li>Audit</li><li>Flaky triage</li><li>Migration</li></ul>
+      </article>
+
+      <article class="service">
+        <div class="service-top"><span class="service-num">06</span><h3>Team enablement</h3></div>
+        <p>Pairing, code review, and documentation so the suite has more than one person who understands it. We can also help you hire the next QA engineer.</p>
+        <ul class="service-tags"><li>Review</li><li>Docs</li><li>Hiring</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <footer class="page-foot">
+    <span>Unnamed — QA architecture &amp; contract delivery</span>
+    <span class="accent">01 / 02</span>
+  </footer>
+</section>
+
+<!-- ============================ PAGE 2 ============================ -->
+<section class="page page-2">
+  <header class="masthead">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">&lt;<b>/</b>&gt;</span>
+      <div>
+        <div class="brand-name">Unnamed</div>
+        <span class="brand-sub">Service brochure — 2027</span>
+      </div>
+    </div>
+    <div class="mast-meta">
+      India · Remote<br>
+      <strong>Booking Jan 2027</strong>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="section-head">
+      <p class="section-label"><span>02</span> How an engagement runs</p>
+      <h2>Four steps. <em>No mystery.</em></h2>
+    </div>
+
+    <ol class="steps">
+      <li class="step">
+        <span class="step-num">01</span>
+        <h3>Scope</h3>
+        <p>A 30–60 minute call, repo access, and a look at your current suite. You leave with a written scope, risks, and a fixed price.</p>
+        <span class="step-out">Written scope + fixed price</span>
+      </li>
+      <li class="step">
+        <span class="step-num">02</span>
+        <h3>Architecture</h3>
+        <p>We map the critical paths and design the framework skeleton. You see the shape before we fill it in.</p>
+        <span class="step-out">Skeleton + test strategy</span>
+      </li>
+      <li class="step">
+        <span class="step-num">03</span>
+        <h3>Build</h3>
+        <p>Coverage lands in reviewable slices. Weekly demo, clean commits, and a running CI pipeline from week one.</p>
+        <span class="step-out">Coverage in reviewable slices</span>
+      </li>
+      <li class="step">
+        <span class="step-num">04</span>
+        <h3>Handover</h3>
+        <p>Docs, pairing sessions, and a walkthrough. The suite is yours — no proprietary wrapper, no lock-in.</p>
+        <span class="step-out">Docs + pairing + walkthrough</span>
+      </li>
+    </ol>
+
+    <div class="band">
+      <div class="panel">
+        <p class="panel-label">What you keep</p>
+        <ul class="keep-list">
+          <li>A written test strategy</li>
+          <li>Framework repo + CI pipeline</li>
+          <li>A prioritized coverage map</li>
+          <li>Handover docs and pairing sessions</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <p class="panel-label">Not on the list</p>
+        <p class="panel-note"><strong>Manual QA body-shopping, 24/7 support, or a price per test.</strong> We're a small team; we do the work ourselves. That is the point.</p>
+        <p class="panel-note">If a suite can't be maintained by the team that owns it, it isn't automation. It's a future incident.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <p class="section-label"><span>03</span> Proof, not slideware</p>
+      <h2>Read it. Run it. <em>Judge it.</em></h2>
+    </div>
+
+    <div class="repos">
+      <article class="repo">
+        <span class="repo-name">github.com/highrascal9098/playwright-ts-framework</span>
+        <h3>Reference Playwright + TypeScript framework</h3>
+        <p>Typed fixtures, page objects, Zod API contracts, and CI against TodoMVC and JSONPlaceholder.</p>
+      </article>
+      <article class="repo">
+        <span class="repo-name">github.com/highrascal9098/qa-flake-audit</span>
+        <h3>Flakiness audit CLI</h3>
+        <p>Nine-rule scanner for waits, .only, networkidle, brittle selectors, random data, and retries. Markdown or JSON reports.</p>
+      </article>
+      <article class="repo">
+        <span class="repo-name">github.com/highrascal9098/qa-audit-playbook</span>
+        <h3>Audit playbook &amp; templates</h3>
+        <p>Test strategy, audit report, sprint checklist, Playwright review, and release readiness — ready to copy and fill in.</p>
+      </article>
+      <article class="repo">
+        <span class="repo-name">github.com/highrascal9098/qa-agent-kit</span>
+        <h3>QA agent kit</h3>
+        <p>AGENTS.md, skills, prompts, Playwright MCP config, and guardrails so an AI coding agent can inspect and QA a project.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <p class="section-label"><span>04</span> Who you work with</p>
+      <h2>Two people. <em>Both on the call.</em></h2>
+    </div>
+
+    <div class="team">
+      <article class="person">
+        <div class="person-head">
+          <h3>Sriniketh</h3>
+          <span class="person-role">QA Architect</span>
+        </div>
+        <p>Designs and builds the framework: Playwright, TypeScript, API layers, CI. Cares about tests that fail for the right reason and suites that don't need rescuing six months later.</p>
+      </article>
+      <article class="person">
+        <div class="person-head">
+          <h3>Nithya</h3>
+          <span class="person-role">Business Manager</span>
+        </div>
+        <p>Handles scoping, contracts, schedules, and the awkward questions. If something changes, you hear it early — not at the end of the sprint.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div>
+      <h2>Have a suite that needs a <em>spine?</em></h2>
+      <p>Tell us what's failing, what's slow, or what you're about to build. Straight answer, usually within two working days.</p>
+    </div>
+    <div class="cta-right">
+      <a class="cta-email" href="mailto:hello@example.com?subject=QA%20contract%20enquiry">hello@example.com</a>
+      <p class="cta-meta">highrascal9098.github.io/sriniketh-nithya-qa</p>
+    </div>
+  </section>
+
+  <footer class="page-foot">
+    <span>© 2026 Unnamed — QA contract team</span>
+    <span class="accent">02 / 02</span>
+  </footer>
+</section>
+
+</body>
+</html>
+
