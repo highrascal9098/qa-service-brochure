@@ -254,6 +254,7 @@
     color: var(--faint);
   }
   .page-foot .accent { color: var(--accent); }
+  .page-foot .foot-mid { color: var(--muted); letter-spacing: 0.1em; }
 
   /* ================= page 2 ================= */
   .page-2 .masthead { padding-bottom: 3.8mm; }
@@ -388,6 +389,120 @@
     color: var(--faint);
   }
 
+  /* ================= page 3: agentic delivery ================= */
+  .page-3 .masthead { padding-bottom: 3.8mm; }
+  .page-3 .section { margin-top: 5.4mm; }
+  .page-3 .section:first-of-type { margin-top: 6mm; }
+  .page-3 .section-head { padding-bottom: 2.4mm; align-items: flex-end; }
+  .page-3 .section-head h2 { max-width: 118mm; font-size: 16.5pt; line-height: 1.08; }
+  .page-lede {
+    margin-top: 3.2mm;
+    max-width: 168mm;
+    font-size: 9pt;
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .page-lede strong { color: var(--text); font-weight: 400; }
+
+  .tracks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 4.4mm;
+    border: 1px solid var(--line);
+  }
+  .track {
+    padding: 3.8mm 4.6mm 4.2mm;
+    background: linear-gradient(180deg, var(--panel), var(--bg-2));
+  }
+  .track + .track { border-left: 1px solid var(--line); }
+  .track-tag {
+    font-family: var(--mono);
+    font-size: 5.8pt;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .track h3 {
+    margin-top: 1.4mm;
+    font-family: var(--serif);
+    font-size: 14pt;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  .track p {
+    margin-top: 1.2mm;
+    font-size: 7.6pt;
+    font-weight: 300;
+    line-height: 1.42;
+    color: var(--muted);
+  }
+  .tick-list { margin-top: 2.2mm; display: grid; gap: 1.1mm; }
+  .tick-list li {
+    position: relative;
+    padding-left: 4.2mm;
+    font-size: 7.4pt;
+    line-height: 1.35;
+    color: var(--text);
+  }
+  .tick-list li::before {
+    content: "+";
+    position: absolute;
+    left: 0;
+    top: -0.2mm;
+    font-family: var(--mono);
+    color: var(--accent);
+  }
+
+  .agent-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 4.2mm;
+    border: 1px solid var(--line);
+  }
+  .agent-step {
+    padding: 3.1mm 3.6mm 3.3mm;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .agent-step:nth-child(3n) { border-right: 0; }
+  .agent-step:nth-last-child(-n+3) { border-bottom: 0; }
+  .agent-step-top { display: flex; align-items: baseline; gap: 2.2mm; }
+  .agent-step-num {
+    font-family: var(--mono);
+    font-size: 6.1pt;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+  }
+  .agent-step h3 { font-size: 8.9pt; font-weight: 500; letter-spacing: -0.005em; }
+  .agent-step p { margin-top: 1mm; font-size: 7.3pt; font-weight: 300; line-height: 1.4; color: var(--muted); }
+
+  .page-3 .band { margin-top: 5mm; grid-template-columns: 1fr 1.08fr; gap: 5mm; }
+  .page-3 .panel { padding: 3.8mm 4.6mm; }
+  .page-3 .keep-list { margin-top: 2.2mm; gap: 1.2mm; }
+  .page-3 .keep-list li { font-size: 7.5pt; line-height: 1.36; }
+  .page-3 .panel-note { margin-top: 2mm; }
+
+  .agent-next {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2mm 3.4mm;
+    margin-top: 4.2mm;
+    padding-top: 2.8mm;
+    border-top: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 5.9pt;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .agent-next span:first-child { color: var(--faint); }
+  .agent-next i { font-style: normal; color: var(--accent); }
+
+  .page-3 .cta { margin-top: 5.2mm; padding: 4mm 4.8mm; }
+  .page-3 .cta h2 { font-size: 15pt; }
+
   /* ---------- screen preview ---------- */
   @media screen {
     body { padding: 12mm 0; }
@@ -496,7 +611,8 @@
 
   <footer class="page-foot">
     <span>Unnamed — QA architecture &amp; contract delivery</span>
-    <span class="accent">01 / 02</span>
+    <span class="foot-mid">Agentic test delivery → 03</span>
+    <span class="accent">01 / 03</span>
   </footer>
 </section>
 
@@ -634,7 +750,139 @@
 
   <footer class="page-foot">
     <span>© 2026 Unnamed — QA contract team</span>
-    <span class="accent">02 / 02</span>
+    <span class="foot-mid">Agentic test delivery → 03</span>
+    <span class="accent">02 / 03</span>
+  </footer>
+</section>
+
+<!-- ============================ PAGE 3 ============================ -->
+<section class="page page-3">
+  <header class="masthead">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">&lt;<b>/</b>&gt;</span>
+      <div>
+        <div class="brand-name">Unnamed</div>
+        <span class="brand-sub">Agentic test delivery — 2027</span>
+      </div>
+    </div>
+    <div class="mast-meta">
+      Built on qa-agent-kit<br>
+      <strong>Human-reviewed</strong>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="section-head">
+      <p class="section-label"><span>05</span> Agentic test delivery</p>
+      <h2>An agent that writes tests, runs them, <em>opens the PR.</em></h2>
+    </div>
+    <p class="page-lede">
+      An AI coding agent can handle the mechanical part of test delivery: read the repo,
+      turn a ticket into test cases, write the specs, run them, and open a pull request.
+      <strong>The difference is the guardrails.</strong> We install the workflow, the rules,
+      and the human review gate — then pair with your team on the first real ticket.
+    </p>
+
+    <div class="tracks">
+      <article class="track">
+        <span class="track-tag">Track A / Framework already exists</span>
+        <h3>Work inside your architecture.</h3>
+        <p>Your fixtures, page objects, helpers, lint, and CI stay. The agent reads them first and adds tests in your conventions — no rewrite, no second framework.</p>
+        <ul class="tick-list">
+          <li>Reads AGENTS.md, tests, config, and CI</li>
+          <li>Adds specs and page objects in your patterns</li>
+          <li>Test-only diff; no surprise refactors</li>
+        </ul>
+      </article>
+      <article class="track">
+        <span class="track-tag">Track B / No framework yet</span>
+        <h3>Scaffold first. Then automate.</h3>
+        <p>If the suite is ad hoc or there is no framework, we build the Playwright + TypeScript foundation first, then switch on the same agent loop from a stable base.</p>
+        <ul class="tick-list">
+          <li>Framework, config, lint, and CI</li>
+          <li>Repo rules, prompts, and MCP config</li>
+          <li>Pilot on one critical journey</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <p class="section-label"><span>06</span> The loop</p>
+      <h2>Ticket to pull request, <em>with evidence.</em></h2>
+    </div>
+
+    <ol class="agent-steps">
+      <li class="agent-step">
+        <div class="agent-step-top"><span class="agent-step-num">01</span><h3>Read</h3></div>
+        <p>Reads AGENTS.md, repo map, existing tests, config, CI, and the ticket.</p>
+      </li>
+      <li class="agent-step">
+        <div class="agent-step-top"><span class="agent-step-num">02</span><h3>Plan</h3></div>
+        <p>Turns acceptance criteria into a short test plan with risks and edge cases.</p>
+      </li>
+      <li class="agent-step">
+        <div class="agent-step-top"><span class="agent-step-num">03</span><h3>Write</h3></div>
+        <p>Adds specs, fixtures, or page objects in the project's own conventions.</p>
+      </li>
+      <li class="agent-step">
+        <div class="agent-step-top"><span class="agent-step-num">04</span><h3>Run</h3></div>
+        <p>Runs new tests, lint, and typecheck; fixes test defects, reports product bugs.</p>
+      </li>
+      <li class="agent-step">
+        <div class="agent-step-top"><span class="agent-step-num">05</span><h3>Raise PR</h3></div>
+        <p>Opens a pull request with the diff, commands, results, and open questions.</p>
+      </li>
+      <li class="agent-step">
+        <div class="agent-step-top"><span class="agent-step-num">06</span><h3>Review</h3></div>
+        <p>A human reviews and merges. The agent responds to comments; no auto-merge.</p>
+      </li>
+    </ol>
+  </section>
+
+  <div class="band">
+    <div class="panel">
+      <p class="panel-label">Guardrails, not vibes</p>
+      <ul class="keep-list">
+        <li>Human review required; no auto-merge or direct pushes to main</li>
+        <li>Never invents results, timings, or screenshot evidence</li>
+        <li>No secrets, production data, or destructive actions</li>
+        <li>Deterministic tests only: no sleeps, retries, or <code>.only</code></li>
+      </ul>
+    </div>
+    <div class="panel">
+      <p class="panel-label">What we install</p>
+      <ul class="keep-list">
+        <li>AGENTS.md, skills, prompts, and Playwright MCP config</li>
+        <li>Branch rules, PR template, and CI gate</li>
+        <li>Pilot ticket + handover session</li>
+      </ul>
+      <p class="panel-note">Open-source starting point: <strong>qa-agent-kit</strong> — agent-agnostic, MIT, installs into any repo.</p>
+    </div>
+  </div>
+
+  <div class="agent-next">
+    <span>Next agent workflows</span>
+    <span><i>+</i> PR test-impact triage</span>
+    <span><i>+</i> Flake cleanup PRs</span>
+    <span><i>+</i> Cypress / Selenium → Playwright migration</span>
+  </div>
+
+  <section class="cta">
+    <div>
+      <h2>Start with <em>one ticket.</em></h2>
+      <p>Pick a single journey. We'll set up the workflow and pair on the first agent PR — inside your framework or ours.</p>
+    </div>
+    <div class="cta-right">
+      <a class="cta-email" href="mailto:hello@example.com?subject=QA%20agent%20delivery">hello@example.com</a>
+      <p class="cta-meta">Booking Jan 2027 · India · remote</p>
+    </div>
+  </section>
+
+  <footer class="page-foot">
+    <span>© 2026 Unnamed — QA contract team</span>
+    <span class="accent">03 / 03</span>
   </footer>
 </section>
 

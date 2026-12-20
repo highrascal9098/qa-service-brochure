@@ -10,14 +10,19 @@ automation contract team.
 
 ![Brochure page 1](preview-1.png)
 ![Brochure page 2](preview-2.png)
+![Brochure page 3](preview-3.png)
 
 ## What's inside
 
-- **Page 1** — positioning, the six services, team and contact details.
+- **Page 1** — positioning, the six core services, team and contact details.
 - **Page 2** — the four-step engagement, what you keep, open-source proof,
   the team split, and a contact call to action.
+- **Page 3** — agentic test delivery: an AI agent that turns a ticket into
+  tests and opens a pull request, working inside an existing framework or
+  after we scaffold one. Includes the ticket-to-PR loop, guardrails, what we
+  install, and next agent workflows.
 
-Two A4 pages, 210 × 297 mm. No client logos, invented metrics, or
+Three A4 pages, 210 × 297 mm. No client logos, invented metrics, or
 testimonials — the same claims as the website, in a format you can send.
 
 ## Build
@@ -33,7 +38,7 @@ npm run build
 Outputs:
 
 - `brochure.pdf` — the print-ready A4 PDF
-- `preview-1.png`, `preview-2.png` — page previews used in this README
+- `preview-1.png`, `preview-2.png`, `preview-3.png` — page previews used in this README
 
 ## Edit
 
